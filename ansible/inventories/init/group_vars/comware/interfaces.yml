@@ -1,0 +1,17 @@
+# Access ports 1–16
+cw7_interfaces:
+{% for i in range(1, 17) %}
+  - name: GigabitEthernet1/0/{{ i }}
+    mode: access
+    access_vlan: 1000
+    description: init_mgmt
+    admin_state: up
+{% endfor %}
+
+
+# Init-only overrides
+cw7_interfaces_overrides:
+  - name: GigabitEthernet1/0/48
+    mode: trunk
+    trunk_vlans: "10 20"
+    description: UPLINK

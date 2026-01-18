@@ -1,0 +1,8 @@
+cw7_interface_overrides:
+  - name: GigabitEthernet1/0/5
+    access_vlan: 20
+    description: PRINTER
+
+  - name: GigabitEthernet1/0/12
+    access_vlan: 30
+    description: VOICE

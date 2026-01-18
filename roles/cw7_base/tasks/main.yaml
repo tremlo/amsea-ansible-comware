@@ -1,0 +1,22 @@
+- name: Verify Comware major version is 7
+  assert:
+    that:
+      - comware_major_version == 7
+    fail_msg: "This role is intended for Comware 7 devices only"
+
+
+- name: Configure hostname
+  community.network.comware_config:
+    lines:
+      - sysname {{ inventory_hostname }}
+
+- name: Configure NTP
+  community.network.comware_config:
+    lines:
+      - ntp-service enable
+      - ntp-service unicast-server 10.10.1.1
+
+- name: Save configuration
+  community.network.comware_command:
+    commands:
+      - save force

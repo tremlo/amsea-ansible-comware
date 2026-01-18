@@ -1,0 +1,6 @@
+- name: Apply vlan configuration to Comware 7 switches
+  hosts: comware
+  gather_facts: no
+
+  roles:
+    - cw7_vlans

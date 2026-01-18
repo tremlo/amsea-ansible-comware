@@ -1,0 +1,5 @@
+- name: Verify Comware major version is 7
+  assert:
+    that:
+      - comware_major_version == 7
+    fail_msg: "This role is intended for Comware 7 devices only"
